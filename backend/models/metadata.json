@@ -1,0 +1,123 @@
+{
+  "empresa": "AutoValor Perú",
+  "caso": "Evaluación inteligente del mercado de vehículos usados en Perú",
+  "dataset": {
+    "archivo": "vehiculos_autovalor_peru.csv",
+    "registros": 15000,
+    "columnas": 11,
+    "origen": "Datos sintéticos generados para fines académicos; no representan avisos reales ni tasaciones comerciales."
+  },
+  "division_datos": "80 % entrenamiento / 20 % prueba",
+  "modelos": {
+    "random_forest_regressor": {
+      "nombre": "Random Forest Regressor",
+      "tipo": "Regresión",
+      "objetivo": "Estimar precio de venta en soles",
+      "configuracion": "220 árboles, profundidad máxima 18, mínimo 2 registros por hoja",
+      "metricas": {
+        "entrenamiento": {
+          "mae": 9587.13,
+          "rmse": 13434.34,
+          "r2": 0.9445
+        },
+        "prueba": {
+          "mae": 11563.51,
+          "rmse": 15882.34,
+          "r2": 0.9224
+        }
+      }
+    },
+    "gradient_boosting_regressor": {
+      "nombre": "Gradient Boosting Regressor",
+      "tipo": "Regresión",
+      "objetivo": "Estimar precio de venta en soles",
+      "configuracion": "180 estimadores, learning_rate 0.05, profundidad 3, pérdida Huber",
+      "metricas": {
+        "entrenamiento": {
+          "mae": 13810.71,
+          "rmse": 21261.57,
+          "r2": 0.8611
+        },
+        "prueba": {
+          "mae": 14185.37,
+          "rmse": 21756.08,
+          "r2": 0.8545
+        }
+      }
+    },
+    "clasificador_precio": {
+      "nombre": "Random Forest Classifier",
+      "tipo": "Clasificación",
+      "objetivo": "Clasificar el precio como Económico, Medio o Premium",
+      "configuracion": "220 árboles, profundidad máxima 14, mínimo 3 registros por hoja y balanceo de clases",
+      "umbrales_entrenamiento": {
+        "economico_hasta": 40365.67,
+        "medio_hasta": 77125.0
+      },
+      "metricas": {
+        "entrenamiento": {
+          "accuracy": 0.8547
+        },
+        "prueba": {
+          "accuracy": 0.831,
+          "precision_macro": 0.8286,
+          "recall_macro": 0.831,
+          "f1_macro": 0.8263,
+          "matriz_confusion": [
+            [
+              921,
+              77,
+              0
+            ],
+            [
+              188,
+              656,
+              156
+            ],
+            [
+              0,
+              86,
+              916
+            ]
+          ]
+        }
+      }
+    },
+    "kmeans_vehiculos": {
+      "nombre": "K-Means",
+      "tipo": "Clustering",
+      "objetivo": "Agrupar vehículos en 5 segmentos de mercado",
+      "configuracion": "5 clusters, k-means++, 10 reinicios, random_state 42",
+      "metricas": {
+        "entrenamiento": {
+          "registros": 12000
+        },
+        "prueba": {
+          "silhouette": 0.075,
+          "registros": 3000,
+          "muestras_silhouette": 2500,
+          "registros_por_cluster": {
+            "0": 863,
+            "1": 447,
+            "2": 263,
+            "3": 790,
+            "4": 637
+          }
+        }
+      }
+    }
+  },
+  "variables": [
+    "marca",
+    "modelo",
+    "anio",
+    "kilometraje_km",
+    "tipo_carroceria",
+    "combustible",
+    "transmision",
+    "cilindrada_l",
+    "estado",
+    "ciudad"
+  ],
+  "nota": "Los datos son sintéticos. Las métricas reflejan el desempeño sobre esta simulación y no constituyen tasaciones reales."
+}

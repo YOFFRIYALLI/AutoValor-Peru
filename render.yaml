@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: autovalor-peru
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
